@@ -22,6 +22,27 @@ A continuación se visualiza un diagrama de los modelos de Seguridad que aplicam
 
 * Datos Cifrados: La base de datos almacena los datos de reservaciones y de login cifrados, asegurando que, en caso de una brecha de seguridad, los datos sensibles permanezcan protegidos.
 
-**Gestión de Claves: **
+**Gestión de Claves:**
 
 * Las claves para el cifrado y descifrado de los datos se generan y almacenan de forma segura en el backend. Estas claves no se exponen al frontend ni se almacenan en la base de datos.
+
+## JWT (JSON Web Token):
+
+![Diagrama JWT](https://github.com/garza3390/Proyecto4SOA/assets/37641342/15949ee9-330d-49af-b1ab-47bc8400dc70)
+
+### Explicación del Diagrama:
+
+**Frontend:**
+
+* Inicio de Sesión: Para el inicio de sesión los usuarios proporcionan sus credenciales (nombre de usuario y contraseña) al frontend, que luego los envía al backend.
+* Token JWT: Una vez que el backend valida las credenciales, genera un JWT y lo envía de vuelta al frontend. Este token se almacena en el cliente (por ejemplo, en el almacenamiento local o en cookies).
+* Solicitudes con JWT: Cada vez que el usuario realiza una solicitud para funcionalidades protegidas (hacer reservaciones, administrar reservaciones, pedir recomendaciones), el frontend incluye el JWT en los encabezados de la solicitud HTTP.
+
+**Backend:**
+
+* Validación de Credenciales: Al recibir las credenciales del usuario, el backend las valida contra la base de datos.
+* Generación de JWT: Si las credenciales son correctas, el backend genera un JWT firmado con una clave secreta o un par de claves (privada y pública) y lo envía al frontend.
+* Validación de JWT: Cada vez que recibe una solicitud con un JWT, el backend valida el token verificando su firma y su validez (expiración, integridad).
+* Autorización: Basado en la información contenida en el JWT (como roles de usuario), el backend autoriza o deniega el acceso a la funcionalidad solicitada.
+
+De esta forma, los datos dentro del JWT (como los roles de usuario) se utilizan para controlar el acceso a diferentes partes del sistema, asegurando que solo los usuarios autorizados puedan realizar ciertas acciones.
