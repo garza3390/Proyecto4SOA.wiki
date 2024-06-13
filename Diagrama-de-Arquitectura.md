@@ -1,0 +1,6 @@
+En este diagrama se puede ver la arquitectura del proyecto por medio de sus componentes, estos componentes se van a encontrar en nodos los cuales serán administrados por Docker y finalmente orquestados por medios de Minikube para lograr la comunicación entre ellos. Minikube nos permite habilitar varios nodos para los componentes. Se habilitaran cinco nodos con el fin de distribuirlos de la siguiente manera: Nodo1_FronEnd, Nodo2_BackendEndpoint, Nodo3_ FoodRecommendation, Nodo4_ManageReservation, Nodo5_ Database.
+El contenedor de la Interfaz de usuario en el Nodo 1 realiza solicitudes de API al contenedor del backend que contiene los Endpoints en el Nodo 2, El contenedor de los Endpoints permite el uso centralizado de los 2 microservicios. El Microservicio 1 que corresponde a la recomendación de comidas ubicado en el Nodo 3 y El Microservicio 2 que corresponde al manejo de reservas en el Nodo 4, finalmente, el Nodo de la base de datos, que va tener los componentes de las bases de datos para realizar el Login, guardar las recomendaciones y las reservas del restaurante.
+
+A continuación se visualiza el diagrama de componentes:
+
+![ProyectoFinal-Componentes](https://github.com/garza3390/Proyecto4SOA/assets/26424509/b1a37a8b-7dd0-4924-82b9-75a887761102)
